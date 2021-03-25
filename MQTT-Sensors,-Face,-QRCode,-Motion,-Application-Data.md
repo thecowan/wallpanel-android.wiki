@@ -93,3 +93,21 @@ sensor:
     value_template: '{{ value_json.value }}'
     
 ```
+
+
+## Application State Data
+The application can also publish state data about the application such as the current dashboard url loaded or the screen state.
+
+Key | Value | Example | Description
+-|-|-|-
+currentUrl | URL String | ```{"currentUrl":"http://hasbian:8123/states"}``` | Current URL the Dashboard is displaying
+screenOn | true/false | ```{"screenOn":true}``` | If the screen is currently on.
+brightness | true/false | ```{"brightness":100}``` | Current brightness value of the screen.
+
+* State values are presented together as a JSON block
+  * eg, ```{"currentUrl":"http://hasbian:8123/states","screenOn":true}```
+* For REST
+  * GET the JSON from URL ```http://[mywallpanel]:2971/api/state```
+* For MQTT
+  * WallPanel publishes state to topic ```[baseTopic]state```
+    * Default Topic: ```wallpanel/mywallpanel/state```
