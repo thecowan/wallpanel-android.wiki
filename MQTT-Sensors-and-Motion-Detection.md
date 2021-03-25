@@ -50,3 +50,44 @@ sensor:
     unit_of_measurement: "hPa"
     value_template: '{{ value_json.value }}'
 ```
+
+### Camera Motion, Face, and QR Codes Detections
+In additional to device sensor data publishing, the application can also publish states for Motion detection and Face detection, as well as the data from QR Codes derived from the device camera.  Note that this feature requires that the camera be enabled in the settings.
+
+Detection | Keys | Example | Notes
+-|-|-|-
+motion | value | ```{"value": false}``` | Published immediately when motion detected
+face | value | ```{"value": false}``` | Published immediately when face detected
+qrcode | value | ```{"value": data}``` | Published immediately when QR Code scanned
+
+* For MQTT
+  * WallPanel publishes all sensors to MQTT under ```[baseTopic]/sensor```
+  * Each sensor publishes to a subtopic based on the type of sensor
+    * Example: ```wallpanel/mywallpanel/sensor/motion```
+
+#### Home Assistant Examples
+
+```YAML
+binary_sensor:
+  - platform: mqtt
+    state_topic: "wallpanel/mywallpanel/sensor/motion"
+    name: "Motion"
+    payload_on: '{"value":true}'
+    payload_off: '{"value":false}'
+    device_class: motion 
+    
+binary_sensor:
+  - platform: mqtt
+    state_topic: "wallpanel/mywallpanel/sensor/face"
+    name: "Face Detected"
+    payload_on: '{"value":true}'
+    payload_off: '{"value":false}'
+    device_class: motion 
+  
+sensor:
+  - platform: mqtt
+    state_topic: "wallpanel/mywallpanel/sensor/qrcode"
+    name: "QR Code"
+    value_template: '{{ value_json.value }}'
+    
+```
