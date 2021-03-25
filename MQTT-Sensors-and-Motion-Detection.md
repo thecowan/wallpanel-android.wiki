@@ -1,3 +1,5 @@
+## Sensor Data
+
 If MQTT is enabled in the settings and properly configured, the application can publish data and states for various device sensors. The application will post device sensors data per the API description and Sensor Reading Frequency. Currently device sensors for Pressure, Temperature, Light, and Battery Level are published. 
 
 #### Sensor Data
@@ -51,7 +53,7 @@ sensor:
     value_template: '{{ value_json.value }}'
 ```
 
-### Camera Motion, Face, and QR Codes Detections
+## Camera Motion, Face, and QR Codes Detection
 In additional to device sensor data publishing, the application can also publish states for Motion detection and Face detection, as well as the data from QR Codes derived from the device camera.  Note that this feature requires that the camera be enabled in the settings.
 
 Detection | Keys | Example | Notes
