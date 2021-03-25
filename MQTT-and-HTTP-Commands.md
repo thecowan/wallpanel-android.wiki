@@ -27,3 +27,10 @@ volume | data | ```{"volume": 100}``` | Changes the audio volume, value 0-100 (i
     * Default Topic: ```wallpanel/mywallpanel/command```
   * Publish a JSON payload to this topic (be mindful of quotes in JSON should be single quotes not double)
 
+
+### Google Text-To-Speech (TTS) Command
+You can send a command using either HTTP or MQTT to have the device speak a message using Google's Text-To-Speach. Note that the device must be running Android Lollipop or above. 
+
+Example format for the message topic and payload: 
+
+```{"topic":"wallpanel/mywallpanel/command", "payload":"{'speak':'Hello!'}"}```
