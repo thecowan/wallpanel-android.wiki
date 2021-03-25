@@ -1,0 +1,29 @@
+## MQTT and HTTP Commands
+Interact and control the application and device remotely using either MQTT or HTTP (REST) commands, including using your device as an announcer with Google Text-To-Speach. 
+
+### Commands
+Key | Value | Example Payload | Description
+-|-|-|-
+clearCache | true | ```{"clearCache": true}``` | Clears the browser cache
+eval | JavaScript | ```{"eval": "alert('Hello World!');"}``` | Evaluates Javascript in the dashboard
+audio | URL | ```{"audio": "http://<url>"}``` | Play the audio specified by the URL immediately
+relaunch | true | ```{"relaunch": true}``` | Relaunches the dashboard from configured launchUrl
+reload | true | ```{"reload": true}``` | Reloads the current page immediately 
+url | URL | ```{"url": "http://<url>"}``` | Browse to a new URL immediately
+wake | true | ```{"wake": true, "wakeTime": 180}``` | Wakes the screen if it is asleep. Option wakeTime (in seconds) is optional, default is 30 sec. (Note: wakeTime cannot be shorter than Androids Display Timeout setting)
+wake | false | ```{"wake": false}``` | Release screen wake (Note: screen will not turn off before Androids Display Timeout finished)
+speak | data | ```{"speak": "Hello!"}``` | Uses the devices TTS to speak the message
+brightness | data | ```{"brightness": 1}``` | Changes the screens brightness, value 1-255. 
+camera | data | ```{"camera": true}``` | Turns on/off camera streaming, requires camera to be enabled.
+volume | data | ```{"volume": 100}``` | Changes the audio volume, value 0-100 (in %. Does not effect TTS volume).
+
+* The base topic value (default is "mywallpanel") should be unique to each device running the application unless you want all devices to receive the same command. The base topic and can be changed in the applications ```MQTT settings```.
+* Commands are constructed via valid JSON. It is possible to string multiple commands together:
+  * eg, ```{"clearCache":true, "relaunch":true}```
+* For REST
+  * POST the JSON to URL ```http://<the.device.ip.address>:2971/api/command```
+* For MQTT
+  * WallPanel subscribes to topic ```wallpanel/[baseTopic]/command```
+    * Default Topic: ```wallpanel/mywallpanel/command```
+  * Publish a JSON payload to this topic (be mindful of quotes in JSON should be single quotes not double)
+
