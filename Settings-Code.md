@@ -1,3 +1,0 @@
-To enter the the WallPane settings, there is a floating icon on the main screen.  The default code to enter the settings is 1234.  On the main settings screen, you can change the code to any 4-digit code, just remember the code will always be needed to enter the settings.  
-
-You also have the option in the general settings, to change the location of the settings button to any of the four corners of the application, as well as make the button transparent.  If you make the button transparent, you must recall the last location of the button in order to press the now invisible button on your screen. 
