@@ -1,4 +1,4 @@
-## MQTT and HTTP Commands
+## Sending commands to the application
 Interact and control the application and device remotely using either MQTT or HTTP (REST) commands, including using your device as an announcer with Google Text-To-Speach. 
 
 ### Commands
