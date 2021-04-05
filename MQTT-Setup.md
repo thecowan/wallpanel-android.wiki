@@ -1,0 +1,3 @@
+MQTT can be used by the application to publish application data, user presence, and device sensor data.  You can also use MQTT to send commands to the application (see MQTT Commands).  To setup MQTT, you obviously first need a MQTT broker.  Home Assistant and many other home automation platforms come with MQTT integration and you just need to enable and setup this feature. 
+
+To setup the application for MQTT, enable it under the setting. You will need your MQTT broker IP address and port number.  The default port (most used) has been set for you.   You may also need your MQTT username and password if you have set those up in the broker.  Additionally, your broker may be have additional security and require SSl activated.  
