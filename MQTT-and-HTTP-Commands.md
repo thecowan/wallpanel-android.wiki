@@ -10,7 +10,7 @@ audio | URL | ```{"audio": "http://<url>"}``` | Play the audio specified by the 
 relaunch | true | ```{"relaunch": true}``` | Relaunches the dashboard from configured launchUrl
 reload | true | ```{"reload": true}``` | Reloads the current page immediately 
 url | URL | ```{"url": "http://<url>"}``` | Browse to a new URL immediately
-wake | true | ```{"wake": true, "wakeTime": 180}``` | Wakes the screen if it is asleep. Option wakeTime (in seconds) is optional, default is 30 sec. (Note: wakeTime cannot be shorter than Androids Display Timeout setting)
+wake | true | ```{"wake": true, "wakeTime": 180}``` | Wakes the screen if it is asleep. Optional wakeTime (in seconds). Note: disables screensaver and keeps screen awake for duration of wakeTime.  If no wake time provided, defaults 60 seconds.
 wake | false | ```{"wake": false}``` | Release screen wake (Note: screen will not turn off before Androids Display Timeout finished)
 speak | data | ```{"speak": "Hello!"}``` | Uses the devices TTS to speak the message
 settings | data | ```{"settings": true}``` | Opens the settings screen remotely. 
